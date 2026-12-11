@@ -1,0 +1,13 @@
+:root{
+--sp-2:2px;--sp-4:4px;--sp-5:5px;--sp-6:6px;--sp-8:8px;--sp-10:10px;--sp-12:12px;--sp-15:15px;--sp-20:20px;--sp-30:30px;
+/* Layout */
+--layout-site-width:1000px;--layout-main-width:730px;--layout-sidebar-width:240px;--layout-ad-width:250px;--layout-gutter:10px;
+--layout-header-height:110px;--layout-nav-row:36px;--card-padding:20px;
+/* Radii — legacy UI is nearly square */
+--radius-0:0;--radius-2:2px;--radius-3:3px;--radius-btn:3px;--radius-input:3px;
+/* Elevation */
+--shadow-none:none;--shadow-overlay:0 4px 14px rgba(0,0,0,.25);--shadow-widget-head:0 4px 6px -4px rgba(0,0,0,.12);
+/* Sizes */
+--btn-height:36px;--btn-height-sm:24px;--logo-tile-w:168px;--logo-tile-h:84px;--teaser-img-h:152px;
+--transition-fast:150ms ease /* @kind other */;
+}

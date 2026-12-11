@@ -1,0 +1,13 @@
+:root{
+/* Base palette — sampled from legacy frontend screenshots */
+--cb-slate-900:#3c3f4d;--cb-slate-700:#494e63;--cb-slate-400:#8b9bb3;--cb-slate-200:#ccd3dd;
+--cb-orange-500:#f39200;--cb-orange-600:#d98304;--cb-amber-400:#ffad00;--cb-magenta-500:#e50075;--cb-gray-050:#f2f2f2;--cb-ink-900:#2b2a30;
+--cb-gray-900:#000000;--cb-gray-800:#333333;--cb-gray-700:#4d4d4d;--cb-gray-400:#cccccc;--cb-gray-300:#dddddd;--cb-gray-200:#e6e6e6;--cb-gray-150:#ecedef;--cb-gray-100:#f2f2f2;--cb-white:#ffffff;
+/* Semantic */
+--brand-primary:var(--cb-slate-700);--brand-primary-dark:var(--cb-slate-900);--brand-accent:var(--cb-orange-500);--brand-accent-hover:var(--cb-orange-600);
+--text-strong:var(--cb-gray-800);--text-body:var(--cb-gray-700);--text-utility:var(--cb-gray-900);--text-on-dark:var(--cb-white);--text-on-secondary:var(--cb-slate-700);
+--surface-page:var(--cb-gray-200);--surface-card:var(--cb-white);--surface-muted:var(--cb-gray-100);--surface-nav:var(--cb-slate-700);--surface-label:var(--cb-gray-800);
+--border-divider:var(--cb-gray-150);--border-logo:var(--cb-gray-400);--border-input:var(--cb-slate-700);--nav-separator:var(--cb-slate-900);--nav-active-indicator:var(--cb-gray-300);
+--btn-primary-bg:var(--cb-slate-700);--btn-primary-fg:var(--cb-white);--btn-secondary-bg:var(--cb-slate-200);--btn-secondary-fg:var(--cb-slate-700);--btn-accent-bg:var(--cb-orange-500);--btn-accent-fg:var(--cb-white);
+--icon-discount:var(--cb-slate-400);--icon-accent:var(--cb-orange-500);--icon-tag:var(--cb-amber-400);--badge-deadline-bg:var(--cb-orange-500);--badge-deadline-fg:var(--cb-white);--action-icon-bg:var(--cb-magenta-500);--surface-footer:var(--cb-gray-100);--surface-outer:var(--cb-gray-100);--surface-promo-dark:var(--cb-ink-900);
+}

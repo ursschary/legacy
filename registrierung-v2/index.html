@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1341">
+<meta name="robots" content="noindex,nofollow">
+<title>Registrierung (Version 2 – minimal)</title>
+
+<link rel="stylesheet" href="../shared.css">
+
+</head>
+<body class="reg">
+<div class="rsite"><div class="rhead">
+<div class="util"><a class="home" href="#" onclick="return false">Home</a><span class="lang"><span class="on">DE</span><span>EN</span></span></div>
+<img class="logo" src="../assets/logo-adesso.png" width="224" height="64" alt="adesso GROUP">
+</div>
+<div class="rbody"><h1 class="rtitle">Jetzt neu registrieren</h1>
+<div class="rcols"><form class="rcard" onsubmit="return submitReg(event)" novalidate>
+<p class="req">Bitte füllen Sie alle mit einem * markierten Pflichtfelder aus.</p>
+<h2>Ihre Anmeldedaten</h2>
+<div class="frow" style="gap:10px;margin-bottom:15px">
+ <div><div class="fl">Anrede *</div><div class="sel"><select aria-label="Anrede"><option>Bitte wählen</option><option>Herr</option><option>Frau</option><option>Divers</option></select><i><svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="#3a393e" stroke-width="1.6"><path d="M1 1 L5.5 5.5 L10 1"/></svg></i></div></div>
+ <div><div class="fl">Titel</div><div class="sel"><select aria-label="Titel"><option>Bitte wählen</option><option>Dr.</option><option>Prof.</option><option>Prof. Dr.</option></select><i><svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="#3a393e" stroke-width="1.6"><path d="M1 1 L5.5 5.5 L10 1"/></svg></i></div></div>
+</div>
+<div class="frow" style="margin-bottom:15px">
+ <div><div class="fl">Vorname *</div><input class="inp" style="width:218px" aria-label="Vorname"></div>
+ <div><div class="fl">Nachname *</div><input class="inp" style="width:218px" aria-label="Nachname"></div>
+</div>
+<div class="fl">Geburtsdatum <span class="qm">?</span></div>
+<div class="frow" style="align-items:center;gap:12px"><input class="inp" style="width:308px;height:34px" placeholder="tt.mm.jjjj" aria-label="Geburtsdatum"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><rect x="1.5" y="5" width="27" height="25" rx="2" fill="#fff" stroke="#3a393e" stroke-width="2.4"/><rect x="1.5" y="5" width="27" height="7" fill="#3a393e"/><g fill="#3a393e"><rect x="6" y="1" width="3" height="7" rx="1"/><rect x="13.5" y="1" width="3" height="7" rx="1"/><rect x="21" y="1" width="3" height="7" rx="1"/><rect x="5" y="15" width="4" height="3"/><rect x="11" y="15" width="4" height="3"/><rect x="17" y="15" width="4" height="3"/><rect x="23" y="15" width="3" height="3"/><rect x="5" y="20" width="4" height="3"/><rect x="11" y="20" width="4" height="3"/><rect x="17" y="20" width="4" height="3"/><rect x="23" y="20" width="3" height="3"/><rect x="5" y="25" width="4" height="3"/><rect x="11" y="25" width="4" height="3"/></g></svg></div>
+<div class="fl" style="margin-top:0">Ihre Firmen-PLZ <span class="qm">?</span></div>
+<input class="inp" style="width:174px" aria-label="Firmen-PLZ">
+<div class="hr" style="margin:44px 0 20px"></div>
+<h2>Ihre Zugangsdaten</h2>
+<div class="fl">Ihre Firmen E-Mail-Adresse * <span class="qm">?</span></div>
+<input class="inp" style="width:348px" value="hendrik.beyer@adesso.de" aria-label="Firmen E-Mail-Adresse">
+<div class="fl" style="margin-top:36px">Passwort * <span class="qm">?</span></div>
+<input class="inp" type="password" style="width:348px" value="geheimespasswort12" aria-label="Passwort">
+<div class="fl" style="margin-top:16px">Passwort Wiederholung *</div>
+<input class="inp" type="password" style="width:348px" aria-label="Passwort Wiederholung">
+<div style="height:58px"></div><div class="nl2"><label class="cbx" ><input type="checkbox" id="nl"><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg></span><span>Ja, ich möchte den monatlichen [Plattform]-Newsletter erhalten. So bleibe ich über die neuesten Angebote, attraktive Specials und besondere Aktionen informiert und entdecke regelmäßig neue Vorteile.</span></label></div>
+<div style="margin-top:14px"><label class="cbx" ><input type="checkbox" id="tos"><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg></span><span>Ja, ich akzeptiere die <a href='#' onclick='return false'>Nutzungsbedingungen</a>. *</span></label></div>
+<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise</a>.</p>
+<div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="olive" type="submit" data-track="registrieren">Jetzt neu registrieren <svg class="chev" width="7" height="11" viewBox="0 0 8 13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 L6.5 6.5 L1.5 11.5"/></svg></button></div>
+</form><div class="rside">
+<div class="wcard"><div class="whead">Login-Freischaltung</div>
+<div class="wbody"><p style="margin:0 0 18px">Zur Aktivierung Ihres Zugangs wird Ihnen ein 10-stelliger Code an Ihre E-Mail-Adresse gesendet. Bitte geben Sie diesen hier ein.</p>
+<div class="fl">Aktivierungscode: *</div><input class="inp" style="width:218px" aria-label="Aktivierungscode">
+<div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="olive" type="button" data-track="code-eingeben">Code eingeben <svg class="chev" width="7" height="11" viewBox="0 0 8 13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 L6.5 6.5 L1.5 11.5"/></svg></button></div></div></div>
+<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:52px;margin-top:0">Haben Sie Fragen ?<svg class="flip" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M1 7 L6 2 L11 7"/></svg></button>
+<div class="accbody" hidden><b>Geburtsdatum &amp; PLZ:</b><br>Die optionalen Felder Geburtsdatum und PLZ werden intern für die gezielte Suche nach neuen Anbietern und Angeboten sowie zur Optimierung von Suchergebnissen verwendet.<br><br>
+<b>Firmen-E-Mail-Adresse &amp; Passwort:</b><br>Um die Registrierung zu vervollständigen, wird ein Aktivierungscode an Ihre Firmen-E-Mail-Adresse gesendet. Bitte kopieren Sie diesen Aktivierungscode in das Feld „Login-Freischaltung“ und klicken Sie auf „Code aktivieren“. Hierdurch wird Ihr Zugang freigeschaltet und Sie können sich ab sofort mit Ihrer Firmen-E-Mail-Adresse und dem durch Sie frei gewählten Passwort an der Präsentationsplattform für Mitarbeiterangebote anmelden.<br><br>
+<b>Datenschutz:</b><br>Die angegebenen Daten werden ausschließlich zur Darstellung der Seite und deren Funktionalitäten verwendet. Die Daten unterliegen den Datenschutzbestimmungen und sind für Dritte nicht zugänglich.</div>
+<div style="padding:0 0 20px"><a class="contact" href="#" onclick="return false">Kontakt bei Problemen mit der Registrierung</a></div></div>
+</div></div></div>
+<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div></div><script>
+function toggleAcc(b){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);var p=b.nextElementSibling;if(p&&p.classList.contains('accbody'))p.hidden=o;}
+function submitReg(e){e.preventDefault();var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
+</script>
+</body>
+</html>

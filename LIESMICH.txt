@@ -1,0 +1,19 @@
+Newsletter-Permissions – Maze-Prototypen
+========================================
+
+Hochladen: diesen ganzen Ordner z. B. per Drag & Drop auf https://app.netlify.com/drop ziehen.
+Danach in Maze jeweils die Start-URL hinterlegen (<deine-domain> durch die Netlify-Adresse ersetzen):
+
+  Registrierung V1 (aktueller Stand)   https://<deine-domain>/registrierung-v1/
+  Registrierung V2 (minimal)           https://<deine-domain>/registrierung-v2/
+  Registrierung V3 (maximal)           https://<deine-domain>/registrierung-v3/
+  Startseite V1 (aktueller Stand)      https://<deine-domain>/startseite-v1/
+  Startseite V2 (minimal)              https://<deine-domain>/startseite-v2/
+  Startseite V3 (maximal)              https://<deine-domain>/startseite-v3/
+
+Unterseiten (eigene URL je Zustand -> eigene Heatmap in Maze):
+  registrierung-vX/fertig.html?newsletter=ja|nein   Ende nach "Jetzt neu registrieren"
+  startseite-vX/index.html        Begrüßungs-Modal (Start)
+  startseite-vX/startseite.html   Modal geschlossen, Newsletter nicht abonniert
+  startseite-vX/bestaetigt.html   Success-Modal (nur V2 und V3)
+  startseite-vX/angemeldet.html   abonniert: Sidebar und Banner zeigen "Sie sind dabei!"

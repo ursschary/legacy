@@ -1,0 +1,10 @@
+:root{
+--font-sans:Arial,"Helvetica Neue",Helvetica,"Liberation Sans",sans-serif;
+--fs-10:10px;--fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-16:16px;--fs-17:17px;--fs-20:20px;
+--fw-regular:400 /* @kind font */;--fw-bold:700 /* @kind font */;
+--lh-tight:1.2 /* @kind font */;--lh-body:18px;--lh-list:30px;
+--ls-label:0.12em;--ls-rabatt:0.14em;--ls-heading:0.06em;
+/* Semantic roles */
+--type-nav-size:var(--fs-17);--type-teaser-title-size:var(--fs-16);--type-list-title-size:var(--fs-12);--type-body-size:var(--fs-12);
+--type-section-label-size:var(--fs-13);--type-widget-head-size:var(--fs-14);--type-button-size:var(--fs-12);--type-utility-size:var(--fs-12);--type-page-head-size:var(--fs-17);
+}

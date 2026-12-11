@@ -1,0 +1,307 @@
+import os, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIL = 'hendrik.beyer@adesso.de'
+FONTS = ''
+_OLD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">'
+
+def env(size=30, color='#333', sw=2.2):
+    # open envelope with letter
+    return f'''<svg width="{size}" height="{size}" viewBox="0 0 48 48" fill="none" stroke="{color}" stroke-width="{sw*48/size:.2f}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 20 L24 6 L43 20 V41 a2 2 0 0 1 -2 2 H7 a2 2 0 0 1 -2 -2 Z"/><path d="M11 24 V12 h26 v12"/><path d="M5 20 L24 33 L43 20"/><path d="M5 42 L19 29"/><path d="M43 42 L29 29"/><path d="M16 17 h16 M16 22 h16"/></svg>'''
+
+def chev(color='currentColor', w=8, h=13):
+    return f'<svg class="chev" width="{w}" height="{h}" viewBox="0 0 8 13" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 L6.5 6.5 L1.5 11.5"/></svg>'
+
+def xicon(color='#9a9cab'):
+    return f'<svg width="16" height="16" viewBox="0 0 16 16" stroke="{color}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14"/></svg>'
+
+def check(color='#000'):
+    return f'<svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="{color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg>'
+
+def page(title, body_cls, body, depth=1, extra_head=''):
+    up = '../' * depth
+    return f'''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1341">
+<meta name="robots" content="noindex,nofollow">
+<title>{html.escape(title)}</title>
+{FONTS}
+<link rel="stylesheet" href="{up}shared.css">
+{extra_head}
+</head>
+<body class="{body_cls}">
+{body}
+</body>
+</html>
+'''
+
+def write(path, s):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w').write(s)
+
+# ------------------------------------------------------------------ HOMEPAGE
+def widget(v, subscribed):
+    """Sidebar newsletter widget. Links go to the other state, anchored to this widget."""
+    if not subscribed:
+        title = 'Neue Angebote zuerst für Sie'
+        text = 'Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.'
+        if v == 3:
+            text = text.replace('Attraktive', 'Exklusive')
+        target, label = 'angemeldet.html#nl-sidebar', 'Newsletter abonnieren'
+    else:
+        title = 'Sie sind dabei!'
+        target, label = 'startseite.html#nl-sidebar', 'Newsletter abbestellen'
+    if v == 1:
+        icon = env(30, '#222', 2.2)
+        btn_cls = 'btn-outline' if subscribed else 'btn-secondary'
+    elif v == 2:
+        icon = env(30, '#fff', 2.2)
+        btn_cls = 'btn-outline-light' if subscribed else 'btn-secondary'
+    else:
+        icon = env(46, '#fff', 2.2)
+        btn_cls = 'btn-outline-light' if subscribed else 'btn-white'
+    if subscribed:
+        body = f'<p>Ihre Vorteile kommen ab jetzt jeden Monat an folgende E-Mail-Adresse:<br><span class="mail">{MAIL}</span><br>Sie können die Newsletter Einstellung jederzeit in <i>Meine Daten</i> verändern.</p>'
+    else:
+        body = f'<p class="os">{text}</p>'
+    if v == 3:
+        head = f'<div class="icon-c">{icon}</div><h3>{title.replace(" zuerst", "<br>zuerst") if not subscribed else title}</h3>'
+    else:
+        t = title.replace('Angebote zuerst', 'Angebote<br>zuerst') if not subscribed else title
+        head = f'<div class="head">{icon}<h3>{t}</h3></div>'
+    return f'''<section class="nlw v{v}" id="nl-sidebar" aria-label="Newsletter">
+{head}
+{body}
+<div class="spacer"></div>
+<a class="btn {btn_cls}" href="{target}" data-track="sidebar-{'abbestellen' if subscribed else 'abonnieren'}">{label}{chev()}</a>
+</section>'''
+
+def banner(v, subscribed):
+    if not subscribed:
+        title = 'Neue Angebote zuerst für Sie'
+        body = '<p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>'
+        target, label = 'angemeldet.html#nl-banner', 'Newsletter abonnieren'
+    else:
+        title = 'Sie sind dabei!'
+        body = f'<p class="ar">Ihre Vorteile kommen ab jetzt jeden Monat an folgende E-Mail-Adresse:<br><span class="mail">{MAIL}</span><br>Sie können die Newsletter Einstellung jederzeit in <i>Meine Daten</i> verändern.</p>'
+        target, label = 'startseite.html#nl-banner', 'Newsletter abbestellen'
+    if v == 1:
+        icon = env(82, '#494e63', 2.4)
+        btn = 'btn-outline' if subscribed else 'btn-primary'
+    elif v == 2:
+        icon = env(82, '#fff', 2.4)
+        btn = 'btn-outline-light' if subscribed else 'btn-secondary'
+    else:
+        icon = env(82, '#fff', 2.4)
+        btn = 'btn-outline-light' if subscribed else 'btn-white'
+    return f'''<section class="nlb v{v}" id="nl-banner" aria-label="Newsletter">
+<div class="ic">{icon}</div>
+<div class="tx"><h3>{title}</h3>{body}
+<div class="btnrow"><a class="btn {btn}" href="{target}" data-track="banner-{'abbestellen' if subscribed else 'abonnieren'}">{label}{chev()}</a></div></div>
+</section>'''
+
+def modal(v, step):
+    """step 1 = Begrüßungs-Modal, step 2 = Success."""
+    if v == 1:
+        return f'''<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="modal m1">
+<h2 id="mt">Neue Angebote zuerst für Sie</h2>
+<div class="r">
+<svg width="70" height="52" viewBox="0 0 70 52" aria-hidden="true" style="flex:none;margin:12px 0 0 12px"><path d="M2 6 L35 30 L68 6 V48 H2 Z" fill="#a6a5a5"/><path d="M2 2 H68 L35 26 Z" fill="#a6a5a5"/></svg>
+<div><p>Wir bieten Ihnen jeden Monat neue attraktive Thomas Cook Mitarbeiterangebote! Ab sofort keine Angebote mehr verpassen - Unser monatlicher E-Mail-Newsletter informiert Sie bequem und automatisch.</p>
+<a class="bsp" href="#" onclick="return false">Beispiel {chev('#333',7,11)}</a></div>
+</div>
+<label class="cbx" style="margin:20px 0 18px"><input type="checkbox" id="m1cb"><span class="box">{check()}</span><span>Ja, ich möchte gerne Informationen über neue Angebote per E-Mail empfangen (1x pro Monat)</span></label>
+<div class="r" style="gap:24px"><img src="../assets/tuevit.png" width="76" height="84" alt="TÜViT – Überwachter Datenschutz" style="flex:none;margin-left:-2px"><p style="margin-top:4px">Wir versichern Ihnen, dass Ihre Daten vertraulich behandelt und nicht an Dritte weitergeleitet werden. Sie können selbstverständlich jederzeit den Newsletter wieder abbestellen.</p></div>
+<div class="acts"><button class="b-cancel" type="button" onclick="location.href='startseite.html'" data-track="modal-abbrechen">ABBRECHEN</button>
+<button class="b-ok" type="button" onclick="location.href=document.getElementById('m1cb').checked?'angemeldet.html':'startseite.html'" data-track="modal-akzeptieren">AKZEPTIEREN</button></div>
+</div></div>'''
+    close_to = 'startseite.html' if step == 1 else 'angemeldet.html'
+    xbtn = f'<button class="x" type="button" aria-label="Schließen" onclick="location.href=\'{close_to}\'" data-track="modal-schliessen">{xicon()}</button>'
+    if step == 1:
+        title = 'Neue Angebote zuerst für Sie'
+        txt = 'Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.'
+        btn = f'<a class="btn btn-primary{" full" if v == 3 else ""}" href="bestaetigt.html" data-track="modal-abonnieren">Newsletter abonnieren{chev()}</a>'
+        p = f'<p>{txt}</p>'
+    else:
+        title = 'Sie sind dabei!'
+        btn = f'<a class="btn btn-primary" href="angemeldet.html" data-track="modal-zur-startseite">Zur Startseite{chev()}</a>'
+        p = f'<p class="{"ar" if v == 2 else ""}">Ihre Vorteile kommen ab jetzt jeden Monat an folgende E-Mail-Adresse: <b>{MAIL}</b><br>Sie können die Newsletter Einstellung jederzeit in {"<i>Meine Daten</i>" if v == 2 else "Meine Daten"} verändern.</p>'
+    if v == 2:
+        return f'''<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="modal m2">{xbtn}
+<h2 id="mt">{title}</h2>
+<div class="r">{env(48, '#111', 2.2)}{p}</div>
+<div class="acts">{btn}</div>
+</div></div>'''
+    t = title.replace(' zuerst', '<br>zuerst')
+    return f'''<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="modal m3">{xbtn}
+<div class="pan">{env(82, '#fff', 2.4)}</div>
+<div class="ct"><h2 id="mt">{t}</h2>{p}<div class="acts">{btn}</div></div>
+</div></div>'''
+
+def homepage(v, subscribed, modal_step=None):
+    sidebar = f'''<div class="sidebar">
+<img src="../assets/sb-map.jpg" width="257" height="338" alt="Angebote in Ihrer Nähe – Karte">
+{widget(v, subscribed)}
+<img src="../assets/sb-neue.jpg" width="257" height="282" alt="Neue Angebote">
+<img src="../assets/sb-specials.jpg" width="257" height="456" alt="Specials">
+<img src="../assets/sb-top5.jpg" width="257" height="249" alt="Top 5 Angebote meiner Kollegen">
+</div>'''
+    body = f'''<div class="page">
+<div class="site-bg"></div>
+<img class="top" src="../assets/home-top.jpg" width="1341" height="1010" alt="corporate benefits Startseite für adesso">
+<div class="main-white"></div>
+<img class="row" src="../assets/row-3.jpg" style="left:30px;top:1011px" width="744" height="319" alt="Premium Deal Philips">
+<img class="row" src="../assets/row-4.jpg" style="left:31px;top:1362px" width="743" height="376" alt="Angebote Sport-Thieme, Hochschule Fresenius, Marella">
+<img class="row" src="../assets/row-5.jpg" style="left:31px;top:1770px" width="743" height="391" alt="Angebote Amorelie, Numa, Tiqets">
+<div class="divider" style="top:2192px"></div>
+{banner(v, subscribed)}
+{sidebar}
+<img class="footer-img" src="../assets/footer.jpg" width="1073" height="366" alt="Footer">
+</div>'''
+    if modal_step:
+        body += '\n' + modal(v, modal_step)
+        body += '\n<script>document.documentElement.style.overflow="hidden";</script>'
+    names = {1: 'Version 1 – aktueller Stand', 2: 'Version 2 – minimal', 3: 'Version 3 – maximal'}
+    return page(f'corporate benefits – Startseite ({names[v]})', 'home', body)
+
+for v in (1, 2, 3):
+    d = f'startseite-v{v}/'
+    write(d + 'index.html', homepage(v, False, 1))
+    write(d + 'startseite.html', homepage(v, False))
+    write(d + 'angemeldet.html', homepage(v, True))
+    if v in (2, 3):
+        write(d + 'bestaetigt.html', homepage(v, True, 2))
+
+# ------------------------------------------------------------------ REGISTRATION
+SEL_ARROW = '<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="#3a393e" stroke-width="1.6"><path d="M1 1 L5.5 5.5 L10 1"/></svg>'
+CAL = '<svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><rect x="1.5" y="5" width="27" height="25" rx="2" fill="#fff" stroke="#3a393e" stroke-width="2.4"/><rect x="1.5" y="5" width="27" height="7" fill="#3a393e"/><g fill="#3a393e"><rect x="6" y="1" width="3" height="7" rx="1"/><rect x="13.5" y="1" width="3" height="7" rx="1"/><rect x="21" y="1" width="3" height="7" rx="1"/><rect x="5" y="15" width="4" height="3"/><rect x="11" y="15" width="4" height="3"/><rect x="17" y="15" width="4" height="3"/><rect x="23" y="15" width="3" height="3"/><rect x="5" y="20" width="4" height="3"/><rect x="11" y="20" width="4" height="3"/><rect x="17" y="20" width="4" height="3"/><rect x="23" y="20" width="3" height="3"/><rect x="5" y="25" width="4" height="3"/><rect x="11" y="25" width="4" height="3"/></g></svg>'
+CAL_SMALL = '<svg width="18" height="19" viewBox="0 0 18 19" aria-hidden="true"><rect x="1" y="3" width="16" height="15" rx="2" fill="#fff" stroke="#3a393e" stroke-width="1.6"/><rect x="1" y="3" width="16" height="4" fill="#3a393e"/><g fill="#3a393e"><rect x="4" y="1" width="2" height="4"/><rect x="12" y="1" width="2" height="4"/><rect x="4" y="9" width="2.5" height="2"/><rect x="8" y="9" width="2.5" height="2"/><rect x="12" y="9" width="2.5" height="2"/><rect x="4" y="13" width="2.5" height="2"/><rect x="8" y="13" width="2.5" height="2"/></g></svg>'
+UP = '<svg class="flip" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M1 7 L6 2 L11 7"/></svg>'
+
+FAQ = '''<b>Geburtsdatum &amp; PLZ:</b><br>Die optionalen Felder Geburtsdatum und PLZ werden intern für die gezielte Suche nach neuen Anbietern und Angeboten sowie zur Optimierung von Suchergebnissen verwendet.<br><br>
+<b>Firmen-E-Mail-Adresse &amp; Passwort:</b><br>Um die Registrierung zu vervollständigen, wird ein Aktivierungscode an Ihre Firmen-E-Mail-Adresse gesendet. Bitte kopieren Sie diesen Aktivierungscode in das Feld „Login-Freischaltung“ und klicken Sie auf „Code aktivieren“. Hierdurch wird Ihr Zugang freigeschaltet und Sie können sich ab sofort mit Ihrer Firmen-E-Mail-Adresse und dem durch Sie frei gewählten Passwort an der Präsentationsplattform für Mitarbeiterangebote anmelden.<br><br>
+<b>Datenschutz:</b><br>Die angegebenen Daten werden ausschließlich zur Darstellung der Seite und deren Funktionalitäten verwendet. Die Daten unterliegen den Datenschutzbestimmungen und sind für Dritte nicht zugänglich.'''
+
+def rheader():
+    return f'''<div class="rhead">
+<div class="util"><a class="home" href="#" onclick="return false">Home</a><span class="lang"><span class="on">DE</span><span>EN</span></span></div>
+<img class="logo" src="../assets/logo-adesso.png" width="224" height="64" alt="adesso GROUP">
+</div>'''
+
+def rfooter():
+    return '''<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div>'''
+
+def cbx(id_, text, extra=''):
+    return f'<label class="cbx" {extra}><input type="checkbox" id="{id_}"><span class="box">{check()}</span><span>{text}</span></label>'
+
+def registration(v):
+    nl_text1 = 'Ja, ich möchte keine neuen adesso-Rabattpartner und Mitarbeiterangebote verpassen und monatlich per E-Mail darüber informiert werden.'
+    if v == 1:
+        nl = f'<div class="hr" style="margin:44px 0 27px"></div>{cbx("nl", nl_text1)}'
+        terms = f'<div style="margin-top:12px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' onclick=\'return false\'>Nutzungsbedingungen</a>. *")}</div>'
+        priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
+    elif v == 2:
+        nl = f'<div style="height:58px"></div><div class="nl2">{cbx("nl", "Ja, ich möchte den monatlichen [Plattform]-Newsletter erhalten. So bleibe ich über die neuesten Angebote, attraktive Specials und besondere Aktionen informiert und entdecke regelmäßig neue Vorteile.")}</div>'
+        terms = f'<div style="margin-top:14px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' onclick=\'return false\'>Nutzungsbedingungen</a>. *")}</div>'
+        priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
+    else:
+        nl = f'''<div style="height:24px"></div><div class="nl3"><h3>Neue Angebote zuerst für Sie</h3>
+<p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>
+{cbx("nl", "Ja, ich möchte den monatlichen [Plattform]-Newsletter abonnieren.")}
+<div class="env">{env(84, '#fff', 2.6)}</div></div>'''
+        terms = f'<div style="margin-top:20px;font-weight:700">{cbx("tos", "<a href=\'#\' onclick=\'return false\' style=\'font-weight:700\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
+        priv = '<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise.</a></p>'
+
+    form = f'''<form class="rcard" onsubmit="return submitReg(event)" novalidate>
+<p class="req">Bitte füllen Sie alle mit einem * markierten Pflichtfelder aus.</p>
+<h2>Ihre Anmeldedaten</h2>
+<div class="frow" style="gap:10px;margin-bottom:15px">
+ <div><div class="fl">Anrede *</div><div class="sel"><select aria-label="Anrede"><option>Bitte wählen</option><option>Herr</option><option>Frau</option><option>Divers</option></select><i>{SEL_ARROW}</i></div></div>
+ <div><div class="fl">Titel</div><div class="sel"><select aria-label="Titel"><option>Bitte wählen</option><option>Dr.</option><option>Prof.</option><option>Prof. Dr.</option></select><i>{SEL_ARROW}</i></div></div>
+</div>
+<div class="frow" style="margin-bottom:15px">
+ <div><div class="fl">Vorname *</div><input class="inp" style="width:218px" aria-label="Vorname"></div>
+ <div><div class="fl">Nachname *</div><input class="inp" style="width:218px" aria-label="Nachname"></div>
+</div>
+<div class="fl">Geburtsdatum <span class="qm">?</span></div>
+<div class="frow" style="align-items:center;gap:{12 if v<3 else 12}px"><input class="inp" style="width:308px;height:34px" placeholder="tt.mm.jjjj" aria-label="Geburtsdatum">{CAL if v < 3 else CAL_SMALL}</div>
+<div class="fl" style="margin-top:0">Ihre Firmen-PLZ <span class="qm">?</span></div>
+<input class="inp" style="width:174px" aria-label="Firmen-PLZ">
+<div class="hr" style="margin:44px 0 20px"></div>
+<h2>Ihre Zugangsdaten</h2>
+<div class="fl">Ihre Firmen E-Mail-Adresse * <span class="qm">?</span></div>
+<input class="inp" style="width:348px" value="{MAIL}" aria-label="Firmen E-Mail-Adresse">
+<div class="fl" style="margin-top:36px">Passwort * <span class="qm">?</span></div>
+<input class="inp" type="password" style="width:348px" value="geheimespasswort12" aria-label="Passwort">
+<div class="fl" style="margin-top:16px">Passwort Wiederholung *</div>
+<input class="inp" type="password" style="width:348px" aria-label="Passwort Wiederholung">
+{nl}
+{terms}
+{priv}
+<div style="display:flex;justify-content:flex-end;margin-top:{18 if v<3 else 36}px"><button class="olive" type="submit" data-track="registrieren">Jetzt neu registrieren {chev('#fff',7,11)}</button></div>
+</form>'''
+
+    if v == 1:
+        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="true" onclick="toggleAcc(this)">Hast du Fragen ?{UP}</button>
+<div class="accbody">{FAQ}</div>
+<div style="padding:0 0 20px"><a class="contact" href="#" onclick="return false" style="margin-top:6px">Kontakt bei Problemen mit der Registrierung</a></div></div>'''
+    elif v == 2:
+        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:52px;margin-top:0">Haben Sie Fragen ?{UP}</button>
+<div class="accbody" hidden>{FAQ}</div>
+<div style="padding:0 0 20px"><a class="contact" href="#" onclick="return false">Kontakt bei Problemen mit der Registrierung</a></div></div>'''
+    else:
+        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:54px">Haben Sie Fragen ?{UP}</button>
+<div class="accbody" hidden>{FAQ}</div>
+<a class="contact2" href="#" onclick="return false">Kontakt bei Problemen {chev('#333',8,13)}</a></div>'''
+
+    side = f'''<div class="rside">
+<div class="wcard"><div class="whead">Login-Freischaltung</div>
+<div class="wbody"><p style="margin:0 0 18px">Zur Aktivierung Ihres Zugangs wird Ihnen ein 10-stelliger Code an Ihre E-Mail-Adresse gesendet. Bitte geben Sie diesen hier ein.</p>
+<div class="fl">Aktivierungscode: *</div><input class="inp" style="width:218px" aria-label="Aktivierungscode">
+<div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="olive" type="button" data-track="code-eingeben">Code eingeben {chev('#fff',7,11)}</button></div></div></div>
+{faq}
+</div>'''
+
+    script = '''<script>
+function toggleAcc(b){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);var p=b.nextElementSibling;if(p&&p.classList.contains('accbody'))p.hidden=o;}
+function submitReg(e){e.preventDefault();var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
+</script>'''
+    body = f'''<div class="rsite">{rheader()}
+<div class="rbody"><h1 class="rtitle">Jetzt neu registrieren</h1>
+<div class="rcols">{form}{side}</div></div>
+{rfooter()}</div>{script}'''
+    names = {1: 'Version 1 – aktueller Stand', 2: 'Version 2 – minimal', 3: 'Version 3 – maximal'}
+    return page(f'Registrierung ({names[v]})', 'reg', body)
+
+def reg_done(v):
+    body = f'''<div class="rsite">{rheader()}
+<div class="rbody" style="min-height:560px"><h1 class="rtitle">Jetzt neu registrieren</h1>
+<div class="rcard" style="width:813px;padding:40px 20px 44px">
+<h2 style="margin-bottom:12px">Vielen Dank für Ihre Registrierung</h2>
+<p style="margin:0 0 6px;font-size:12px;line-height:18px">Wir haben Ihnen einen 10-stelligen Aktivierungscode an <b>{MAIL}</b> gesendet.</p>
+<p style="margin:0;font-size:12px;line-height:18px">Bitte geben Sie den Code im Feld „Login-Freischaltung“ ein, um Ihren Zugang freizuschalten.</p>
+</div></div>
+{rfooter()}</div>'''
+    return page('Registrierung abgeschlossen', 'reg', body)
+
+for v in (1, 2, 3):
+    write(f'registrierung-v{v}/index.html', registration(v))
+    write(f'registrierung-v{v}/fertig.html', reg_done(v))
+
+# ------------------------------------------------------------------ OVERVIEW
+rows = ''
+for kind, label in (('registrierung', 'Registrierung'), ('startseite', 'Startseite')):
+    for v, n in ((1, 'aktueller Stand'), (2, 'minimal'), (3, 'maximal')):
+        rows += f'<li><a href="{kind}-v{v}/">{label} – Version {v} ({n})</a> <code>/{kind}-v{v}/</code></li>'
+ov = f'''<div style="max-width:720px;margin:40px auto;padding:0 20px;font-size:14px;line-height:1.6">
+<h1 style="font-size:20px;color:#333">Newsletter-Permissions – Maze-Prototypen</h1>
+<p>Interne Übersicht. In Maze jeweils die Start-URL des Ordners hinterlegen.</p>
+<ul>{rows}</ul></div>'''
+write('index.html', page('Maze-Prototypen – Übersicht', '', ov, depth=0))
+print('ok')

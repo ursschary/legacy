@@ -250,15 +250,15 @@ def registration(v):
 </form>'''
 
     if v == 1:
-        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="true" onclick="toggleAcc(this)">Hast du Fragen ?{UP}</button>
+        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="true" onclick="toggleAcc(this)">Zusätzliche Informationen{UP}</button>
 <div class="accbody">{FAQ}</div>
 </div>'''
     elif v == 2:
-        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:52px;margin-top:0">Haben Sie Fragen ?{UP}</button>
+        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:52px;margin-top:0">Zusätzliche Informationen{UP}</button>
 <div class="accbody" hidden>{FAQ}</div>
 </div>'''
     else:
-        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:54px">Haben Sie Fragen ?{UP}</button>
+        faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:54px">Zusätzliche Informationen{UP}</button>
 <div class="accbody" hidden>{FAQ}</div>
 </div>'''
 

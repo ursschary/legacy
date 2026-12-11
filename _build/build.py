@@ -191,7 +191,7 @@ FAQ = '''<b>Geburtsdatum &amp; PLZ:</b><br>Die optionalen Felder Geburtsdatum un
 def rheader():
     return f'''<div class="rhead">
 <div class="util"><a class="home" href="#" onclick="return false">Home</a><span class="lang"><span class="on">DE</span><span>EN</span></span></div>
-<img class="logo" src="../assets/logo-adesso.png" width="224" height="64" alt="adesso GROUP">
+<img class="logo" src="../assets/logo-corporate-benefits.png" width="178" height="39" alt="corporate benefits">
 </div>'''
 
 def rfooter():

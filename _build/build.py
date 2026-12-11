@@ -253,15 +253,15 @@ def registration(v):
     if v == 1:
         faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="true" onclick="toggleAcc(this)">Hast du Fragen ?{UP}</button>
 <div class="accbody">{FAQ}</div>
-<div style="padding:0 0 20px"><a class="contact" href="#" onclick="return false" style="margin-top:6px">Kontakt bei Problemen mit der Registrierung</a></div></div>'''
+</div>'''
     elif v == 2:
         faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:52px;margin-top:0">Haben Sie Fragen ?{UP}</button>
 <div class="accbody" hidden>{FAQ}</div>
-<div style="padding:0 0 20px"><a class="contact" href="#" onclick="return false">Kontakt bei Problemen mit der Registrierung</a></div></div>'''
+</div>'''
     else:
         faq = f'''<div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:54px">Haben Sie Fragen ?{UP}</button>
 <div class="accbody" hidden>{FAQ}</div>
-<a class="contact2" href="#" onclick="return false">Kontakt bei Problemen {chev('#333',8,13)}</a></div>'''
+</div>'''
 
     side = f'''<div class="rside">
 {faq}

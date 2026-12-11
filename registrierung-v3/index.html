@@ -45,8 +45,8 @@
 <p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>
 <label class="cbx" ><input type="checkbox" id="nl"><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg></span><span>Ja, ich möchte den monatlichen [Plattform]-Newsletter abonnieren.</span></label>
 <div class="env"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.49" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 20 L24 6 L43 20 V41 a2 2 0 0 1 -2 2 H7 a2 2 0 0 1 -2 -2 Z"/><path d="M11 24 V12 h26 v12"/><path d="M5 20 L24 33 L43 20"/><path d="M5 42 L19 29"/><path d="M43 42 L29 29"/><path d="M16 17 h16 M16 22 h16"/></svg></div></div>
-<div style="margin-top:20px;font-weight:700"><label class="cbx" ><input type="checkbox" id="tos"><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg></span><span><a href='#' onclick='return false' style='font-weight:700'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *</span></label></div>
-<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise.</a></p>
+<div style="margin-top:20px;font-weight:700"><label class="cbx" ><input type="checkbox" id="tos"><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg></span><span><a href='#' data-legal='nb' style='font-weight:700'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *</span></label></div>
+<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise.</a></p>
 <div style="display:flex;justify-content:flex-end;margin-top:36px"><button class="olive" type="submit" data-track="registrieren">Jetzt neu registrieren <svg class="chev" width="7" height="11" viewBox="0 0 8 13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 L6.5 6.5 L1.5 11.5"/></svg></button></div>
 </form><div class="rside">
 <div class="wcard"><button class="acc" type="button" aria-expanded="false" onclick="toggleAcc(this)" style="height:54px">Zusätzliche Informationen<svg class="flip" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M1 7 L6 2 L11 7"/></svg></button>
@@ -54,7 +54,33 @@
 <b>Datenschutz:</b><br>Die angegebenen Daten werden ausschließlich zur Darstellung der Seite und deren Funktionalitäten verwendet. Die Daten unterliegen den Datenschutzbestimmungen und sind für Dritte nicht zugänglich.</div>
 </div>
 </div></div></div>
-<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div></div><script>
+<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="nb">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div></div><div class="lgl-ov" id="lgl" hidden><div class="lgl" role="dialog" aria-modal="true" aria-labelledby="lglt">
+<button type="button" class="lgl-x" aria-label="Schließen" data-close><svg width="16" height="16" viewBox="0 0 16 16" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14"/></svg></button>
+<h2 id="lglt"></h2><p class="lgl-note">Platzhaltertext für den Prototyp – nicht der rechtsverbindliche Wortlaut.</p>
+<div class="lgl-body" id="lglb" tabindex="0"></div>
+<div class="lgl-acts"><button type="button" class="olive" data-close>Schließen</button></div></div></div>
+<template id="lgl-nb"><h3>§ 1 Geltungsbereich</h3><p>Diese Nutzungsbedingungen regeln die Nutzung der Plattform für Mitarbeiterangebote durch registrierte Mitarbeiterinnen und Mitarbeiter teilnehmender Unternehmen.</p>
+<h3>§ 2 Registrierung und Zugang</h3><p>Die Nutzung setzt eine Registrierung mit einer gültigen Firmen-E-Mail-Adresse voraus. Die Zugangsdaten sind vertraulich zu behandeln und dürfen nicht an Dritte weitergegeben werden.</p>
+<h3>§ 3 Angebote</h3><p>Die Plattform vermittelt Angebote von Partnerunternehmen. Vertragspartner beim Kauf ist ausschließlich das jeweilige Partnerunternehmen. Rabatte und Konditionen können sich jederzeit ändern.</p>
+<h3>§ 4 Pflichten der Nutzer</h3><p>Die Angebote sind ausschließlich für den persönlichen Bedarf bestimmt. Eine gewerbliche Weiterveräußerung ist nicht gestattet.</p>
+<h3>§ 5 Haftung</h3><p>Für die Inhalte, Preise und Leistungen der Partnerunternehmen wird keine Haftung übernommen, soweit gesetzlich zulässig.</p>
+<h3>§ 6 Beendigung</h3><p>Das Nutzerkonto kann jederzeit gelöscht werden. Mit dem Ausscheiden aus dem teilnehmenden Unternehmen endet die Berechtigung zur Nutzung.</p>
+<h3>§ 7 Schlussbestimmungen</h3><p>Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p></template>
+<template id="lgl-ds"><h3>1. Verantwortliche Stelle</h3><p>Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist der Betreiber dieser Plattform. Die Kontaktdaten finden Sie im Impressum.</p>
+<h3>2. Welche Daten wir verarbeiten</h3><p>Bei der Registrierung verarbeiten wir Anrede, Titel, Vor- und Nachname, Firmen-E-Mail-Adresse und Passwort. Geburtsdatum und Firmen-PLZ sind freiwillige Angaben.</p>
+<h3>3. Zwecke der Verarbeitung</h3><p>Wir verarbeiten Ihre Daten, um Ihnen Zugang zur Plattform zu gewähren, Angebote anzuzeigen und – nur mit Ihrer Einwilligung – Ihnen unseren Newsletter zuzusenden.</p>
+<h3>4. Newsletter</h3><p>Der Newsletter wird nur versendet, wenn Sie ausdrücklich eingewilligt haben. Sie können die Einwilligung jederzeit in „Meine Daten“ oder über den Abmeldelink im Newsletter widerrufen.</p>
+<h3>5. Weitergabe an Dritte</h3><p>Ihre Daten werden nicht an Partnerunternehmen oder sonstige Dritte weitergegeben, es sei denn, dies ist zur Vertragserfüllung erforderlich oder Sie haben eingewilligt.</p>
+<h3>6. Speicherdauer</h3><p>Ihre Daten werden gelöscht, sobald Sie Ihr Konto löschen oder die Berechtigung zur Nutzung endet, soweit keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<h3>7. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde.</p></template>
+<script>
+(function(){var ov=document.getElementById('lgl'),t=document.getElementById('lglt'),b=document.getElementById('lglb'),last=null;
+var T={nb:'Nutzungsbedingungen',ds:'Datenschutzhinweise'};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-legal]');if(a){e.preventDefault();e.stopPropagation();last=a;var k=a.getAttribute('data-legal');
+ t.textContent=T[k];b.innerHTML=document.getElementById('lgl-'+k).innerHTML;ov.hidden=false;b.scrollTop=0;ov.querySelector('.lgl-x').focus();return}
+ if(!ov.hidden&&(e.target===ov||e.target.closest('[data-close]'))){ov.hidden=true;if(last)last.focus()}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){ov.hidden=true;if(last)last.focus()}});})();
+
 (function(){
 var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 var inp=document.getElementById('gebdat'),btn=document.getElementById('calbtn'),cal=document.getElementById('cal'),

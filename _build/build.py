@@ -187,6 +187,34 @@ UP = '<svg class="flip" width="12" height="8" viewBox="0 0 12 8" fill="none" str
 FAQ = '''<b>Geburtsdatum &amp; PLZ:</b><br>Die optionalen Felder Geburtsdatum und PLZ werden intern für die gezielte Suche nach neuen Anbietern und Angeboten sowie zur Optimierung von Suchergebnissen verwendet.<br><br>
 <b>Datenschutz:</b><br>Die angegebenen Daten werden ausschließlich zur Darstellung der Seite und deren Funktionalitäten verwendet. Die Daten unterliegen den Datenschutzbestimmungen und sind für Dritte nicht zugänglich.'''
 
+LEGAL_HTML = """<div class="lgl-ov" id="lgl" hidden><div class="lgl" role="dialog" aria-modal="true" aria-labelledby="lglt">
+<button type="button" class="lgl-x" aria-label="Schließen" data-close>""" + xicon('#4d4d4d') + """</button>
+<h2 id="lglt"></h2><p class="lgl-note">Platzhaltertext für den Prototyp – nicht der rechtsverbindliche Wortlaut.</p>
+<div class="lgl-body" id="lglb" tabindex="0"></div>
+<div class="lgl-acts"><button type="button" class="olive" data-close>Schließen</button></div></div></div>
+<template id="lgl-nb"><h3>§ 1 Geltungsbereich</h3><p>Diese Nutzungsbedingungen regeln die Nutzung der Plattform für Mitarbeiterangebote durch registrierte Mitarbeiterinnen und Mitarbeiter teilnehmender Unternehmen.</p>
+<h3>§ 2 Registrierung und Zugang</h3><p>Die Nutzung setzt eine Registrierung mit einer gültigen Firmen-E-Mail-Adresse voraus. Die Zugangsdaten sind vertraulich zu behandeln und dürfen nicht an Dritte weitergegeben werden.</p>
+<h3>§ 3 Angebote</h3><p>Die Plattform vermittelt Angebote von Partnerunternehmen. Vertragspartner beim Kauf ist ausschließlich das jeweilige Partnerunternehmen. Rabatte und Konditionen können sich jederzeit ändern.</p>
+<h3>§ 4 Pflichten der Nutzer</h3><p>Die Angebote sind ausschließlich für den persönlichen Bedarf bestimmt. Eine gewerbliche Weiterveräußerung ist nicht gestattet.</p>
+<h3>§ 5 Haftung</h3><p>Für die Inhalte, Preise und Leistungen der Partnerunternehmen wird keine Haftung übernommen, soweit gesetzlich zulässig.</p>
+<h3>§ 6 Beendigung</h3><p>Das Nutzerkonto kann jederzeit gelöscht werden. Mit dem Ausscheiden aus dem teilnehmenden Unternehmen endet die Berechtigung zur Nutzung.</p>
+<h3>§ 7 Schlussbestimmungen</h3><p>Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p></template>
+<template id="lgl-ds"><h3>1. Verantwortliche Stelle</h3><p>Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist der Betreiber dieser Plattform. Die Kontaktdaten finden Sie im Impressum.</p>
+<h3>2. Welche Daten wir verarbeiten</h3><p>Bei der Registrierung verarbeiten wir Anrede, Titel, Vor- und Nachname, Firmen-E-Mail-Adresse und Passwort. Geburtsdatum und Firmen-PLZ sind freiwillige Angaben.</p>
+<h3>3. Zwecke der Verarbeitung</h3><p>Wir verarbeiten Ihre Daten, um Ihnen Zugang zur Plattform zu gewähren, Angebote anzuzeigen und – nur mit Ihrer Einwilligung – Ihnen unseren Newsletter zuzusenden.</p>
+<h3>4. Newsletter</h3><p>Der Newsletter wird nur versendet, wenn Sie ausdrücklich eingewilligt haben. Sie können die Einwilligung jederzeit in „Meine Daten“ oder über den Abmeldelink im Newsletter widerrufen.</p>
+<h3>5. Weitergabe an Dritte</h3><p>Ihre Daten werden nicht an Partnerunternehmen oder sonstige Dritte weitergegeben, es sei denn, dies ist zur Vertragserfüllung erforderlich oder Sie haben eingewilligt.</p>
+<h3>6. Speicherdauer</h3><p>Ihre Daten werden gelöscht, sobald Sie Ihr Konto löschen oder die Berechtigung zur Nutzung endet, soweit keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<h3>7. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde.</p></template>
+"""
+LEGAL_JS = """(function(){var ov=document.getElementById('lgl'),t=document.getElementById('lglt'),b=document.getElementById('lglb'),last=null;
+var T={nb:'Nutzungsbedingungen',ds:'Datenschutzhinweise'};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-legal]');if(a){e.preventDefault();e.stopPropagation();last=a;var k=a.getAttribute('data-legal');
+ t.textContent=T[k];b.innerHTML=document.getElementById('lgl-'+k).innerHTML;ov.hidden=false;b.scrollTop=0;ov.querySelector('.lgl-x').focus();return}
+ if(!ov.hidden&&(e.target===ov||e.target.closest('[data-close]'))){ov.hidden=true;if(last)last.focus()}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){ov.hidden=true;if(last)last.focus()}});})();
+"""
+
 def rheader():
     return f'''<div class="rhead">
 <div class="util"><a class="home" href="#" onclick="return false">Home</a><span class="lang"><span class="on">DE</span><span>EN</span></span></div>
@@ -194,7 +222,7 @@ def rheader():
 </div>'''
 
 def rfooter():
-    return '''<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" onclick="return false">Datenschutz</a><a href="#" onclick="return false">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div>'''
+    return '''<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="nb">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div>'''
 
 def cbx(id_, text, extra=''):
     return f'<label class="cbx" {extra}><input type="checkbox" id="{id_}"><span class="box">{check()}</span><span>{text}</span></label>'
@@ -203,19 +231,19 @@ def registration(v):
     nl_text1 = 'Ja, ich möchte keine neuen Rabattpartner und Mitarbeiterangebote verpassen und monatlich per E-Mail darüber informiert werden.'
     if v == 1:
         nl = f'<div class="hr" style="margin:44px 0 27px"></div>{cbx("nl", nl_text1)}'
-        terms = f'<div style="margin-top:12px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' onclick=\'return false\'>Nutzungsbedingungen</a>. *")}</div>'
-        priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
+        terms = f'<div style="margin-top:12px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' data-legal=\'nb\'>Nutzungsbedingungen</a>. *")}</div>'
+        priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
     elif v == 2:
         nl = f'<div style="height:58px"></div><div class="nl2">{cbx("nl", "Ja, ich möchte den monatlichen [Plattform]-Newsletter erhalten. So bleibe ich über die neuesten Angebote, attraktive Specials und besondere Aktionen informiert und entdecke regelmäßig neue Vorteile.")}</div>'
-        terms = f'<div style="margin-top:14px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' onclick=\'return false\'>Nutzungsbedingungen</a>. *")}</div>'
-        priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
+        terms = f'<div style="margin-top:14px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' data-legal=\'nb\'>Nutzungsbedingungen</a>. *")}</div>'
+        priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
     else:
         nl = f'''<div style="height:24px"></div><div class="nl3"><h3>Neue Angebote zuerst für Sie</h3>
 <p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>
 {cbx("nl", "Ja, ich möchte den monatlichen [Plattform]-Newsletter abonnieren.")}
 <div class="env">{env(84, '#fff', 2.6)}</div></div>'''
-        terms = f'<div style="margin-top:20px;font-weight:700">{cbx("tos", "<a href=\'#\' onclick=\'return false\' style=\'font-weight:700\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
-        priv = '<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" onclick="return false" style="text-decoration:underline">Datenschutzhinweise.</a></p>'
+        terms = f'<div style="margin-top:20px;font-weight:700">{cbx("tos", "<a href=\'#\' data-legal=\'nb\' style=\'font-weight:700\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
+        priv = '<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise.</a></p>'
 
     form = f'''<form class="rcard" onsubmit="return submitReg(event)" novalidate>
 <p class="req">Bitte füllen Sie alle mit einem * markierten Pflichtfelder aus.</p>
@@ -266,7 +294,8 @@ def registration(v):
 {faq}
 </div>'''
 
-    script = '''<script>
+    script = LEGAL_HTML + '''<script>
+'''+LEGAL_JS+'''
 (function(){
 var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 var inp=document.getElementById('gebdat'),btn=document.getElementById('calbtn'),cal=document.getElementById('cal'),
@@ -315,6 +344,7 @@ def reg_done(v):
 <p style="margin:0;font-size:12px;line-height:18px">Bitte bestätigen Sie Ihre E-Mail-Adresse mit diesem Code, um Ihren Zugang freizuschalten.</p>
 </div></div>
 {rfooter()}</div>'''
+    body += LEGAL_HTML + '<script>' + LEGAL_JS + '</script>'
     body += '<script>try{var m=sessionStorage.getItem("regMail");if(m)document.getElementById("mailout").textContent=m}catch(x){}</script>'
     return page('Registrierung abgeschlossen', 'reg', body)
 

@@ -230,7 +230,10 @@ def registration(v):
  <div><div class="fl">Nachname *</div><input class="inp" style="width:218px" aria-label="Nachname"></div>
 </div>
 <div class="fl">Geburtsdatum <span class="qm">?</span></div>
-<div class="frow" style="align-items:center;gap:{12 if v<3 else 12}px"><input class="inp" style="width:308px;height:34px" placeholder="tt.mm.jjjj" aria-label="Geburtsdatum">{CAL if v < 3 else CAL_SMALL}</div>
+<div class="frow dp" style="align-items:center;gap:12px;position:relative"><input class="inp" id="gebdat" style="width:308px;height:34px" placeholder="tt.mm.jjjj" inputmode="numeric" maxlength="10" aria-label="Geburtsdatum"><button type="button" class="calbtn" id="calbtn" aria-label="Kalender öffnen" aria-haspopup="dialog" aria-expanded="false">{CAL if v < 3 else CAL_SMALL}</button>
+<div class="cal" id="cal" role="dialog" aria-label="Datum wählen" hidden>
+<div class="calhead"><button type="button" class="calnav" data-d="-1" aria-label="Vorheriger Monat">&#8249;</button><select id="calm" aria-label="Monat"></select><select id="caly" aria-label="Jahr"></select><button type="button" class="calnav" data-d="1" aria-label="Nächster Monat">&#8250;</button></div>
+<div class="calgrid" id="calgrid"></div></div></div>
 <div class="fl" style="margin-top:0">Ihre Firmen-PLZ <span class="qm">?</span></div>
 <input class="inp" style="width:174px" aria-label="Firmen-PLZ">
 <div class="hr" style="margin:44px 0 20px"></div>
@@ -269,6 +272,35 @@ def registration(v):
 </div>'''
 
     script = '''<script>
+(function(){
+var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+var inp=document.getElementById('gebdat'),btn=document.getElementById('calbtn'),cal=document.getElementById('cal'),
+sm=document.getElementById('calm'),sy=document.getElementById('caly'),g=document.getElementById('calgrid');
+var now=new Date(),cy=now.getFullYear();
+sm.innerHTML=M.map(function(m,i){return '<option value="'+i+'">'+m+'</option>'}).join('');
+var ys='';for(var y=cy;y>=cy-100;y--)ys+='<option>'+y+'</option>';sy.innerHTML=ys;
+var vm=0,vy=1990;
+function pad(n){return (n<10?'0':'')+n}
+function parse(){var m=/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/.exec(inp.value.trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null}
+function draw(){sm.value=vm;sy.value=vy;var sel=parse();
+ var h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(function(d){return '<span class="wd">'+d+'</span>'}).join('');
+ var first=(new Date(vy,vm,1).getDay()+6)%7,days=new Date(vy,vm+1,0).getDate();
+ for(var i=0;i<first;i++)h+='<span></span>';
+ for(var d=1;d<=days;d++){var on=sel&&sel.getFullYear()==vy&&sel.getMonth()==vm&&sel.getDate()==d;
+  h+='<button type="button" class="day'+(on?' on':'')+'" data-day="'+d+'">'+d+'</button>'}
+ g.innerHTML=h}
+function open(){var d=parse();if(d){vm=d.getMonth();vy=d.getFullYear()}cal.hidden=false;btn.setAttribute('aria-expanded','true');draw();
+ var f=g.querySelector('.on')||g.querySelector('.day');if(f)f.focus()}
+function close(){cal.hidden=true;btn.setAttribute('aria-expanded','false')}
+btn.addEventListener('click',function(e){e.stopPropagation();cal.hidden?open():close()});
+g.addEventListener('click',function(e){var b=e.target.closest('.day');if(!b)return;inp.value=pad(+b.dataset.day)+'.'+pad(vm+1)+'.'+vy;close();btn.focus()});
+cal.querySelectorAll('.calnav').forEach(function(b){b.addEventListener('click',function(){vm+=+b.dataset.d;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}if(vy>cy){vy=cy;vm=11}draw()})});
+sm.addEventListener('change',function(){vm=+sm.value;draw()});sy.addEventListener('change',function(){vy=+sy.value;draw()});
+cal.addEventListener('click',function(e){e.stopPropagation()});
+document.addEventListener('click',function(){if(!cal.hidden)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cal.hidden){close();btn.focus()}});
+inp.addEventListener('input',function(){var v=inp.value.replace(/[^0-9]/g,'').slice(0,8);var o=v.slice(0,2);if(v.length>2)o+='.'+v.slice(2,4);if(v.length>4)o+='.'+v.slice(4);if(inp.value!==o&&!/\\.$/.test(inp.value))inp.value=o});
+})();
 function toggleAcc(b){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);var p=b.nextElementSibling;if(p&&p.classList.contains('accbody'))p.hidden=o;}
 function submitReg(e){e.preventDefault();var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
 </script>'''

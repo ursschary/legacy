@@ -264,10 +264,6 @@ def registration(v):
 <a class="contact2" href="#" onclick="return false">Kontakt bei Problemen {chev('#333',8,13)}</a></div>'''
 
     side = f'''<div class="rside">
-<div class="wcard"><div class="whead">Login-Freischaltung</div>
-<div class="wbody"><p style="margin:0 0 18px">Zur Aktivierung Ihres Zugangs wird Ihnen ein 10-stelliger Code an Ihre E-Mail-Adresse gesendet. Bitte geben Sie diesen hier ein.</p>
-<div class="fl">Aktivierungscode: *</div><input class="inp" style="width:218px" aria-label="Aktivierungscode">
-<div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="olive" type="button" data-track="code-eingeben">Code eingeben {chev('#fff',7,11)}</button></div></div></div>
 {faq}
 </div>'''
 
@@ -317,7 +313,7 @@ def reg_done(v):
 <div class="rcard" style="width:813px;padding:40px 20px 44px">
 <h2 style="margin-bottom:12px">Vielen Dank für Ihre Registrierung</h2>
 <p style="margin:0 0 6px;font-size:12px;line-height:18px">Wir haben Ihnen einen 10-stelligen Aktivierungscode an <b>{MAIL}</b> gesendet.</p>
-<p style="margin:0;font-size:12px;line-height:18px">Bitte geben Sie den Code im Feld „Login-Freischaltung“ ein, um Ihren Zugang freizuschalten.</p>
+<p style="margin:0;font-size:12px;line-height:18px">Bitte bestätigen Sie Ihre E-Mail-Adresse mit diesem Code, um Ihren Zugang freizuschalten.</p>
 </div></div>
 {rfooter()}</div>'''
     return page('Registrierung abgeschlossen', 'reg', body)

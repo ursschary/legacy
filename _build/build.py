@@ -228,18 +228,18 @@ def registration(v):
  <div><div class="fl">Vorname *</div><input class="inp" style="width:218px" aria-label="Vorname"></div>
  <div><div class="fl">Nachname *</div><input class="inp" style="width:218px" aria-label="Nachname"></div>
 </div>
-<div class="fl">Geburtsdatum <span class="qm">?</span></div>
+<div class="fl">Geburtsdatum</div>
 <div class="frow dp" style="align-items:center;gap:12px;position:relative"><input class="inp" id="gebdat" style="width:308px;height:34px" placeholder="tt.mm.jjjj" inputmode="numeric" maxlength="10" aria-label="Geburtsdatum"><button type="button" class="calbtn" id="calbtn" aria-label="Kalender öffnen" aria-haspopup="dialog" aria-expanded="false">{CAL if v < 3 else CAL_SMALL}</button>
 <div class="cal" id="cal" role="dialog" aria-label="Datum wählen" hidden>
 <div class="calhead"><button type="button" class="calnav" data-d="-1" aria-label="Vorheriger Monat">&#8249;</button><select id="calm" aria-label="Monat"></select><select id="caly" aria-label="Jahr"></select><button type="button" class="calnav" data-d="1" aria-label="Nächster Monat">&#8250;</button></div>
 <div class="calgrid" id="calgrid"></div></div></div>
-<div class="fl" style="margin-top:0">Ihre Firmen-PLZ <span class="qm">?</span></div>
+<div class="fl" style="margin-top:0">Ihre Firmen-PLZ</div>
 <input class="inp" style="width:174px" aria-label="Firmen-PLZ">
 <div class="hr" style="margin:44px 0 20px"></div>
 <h2>Ihre Zugangsdaten</h2>
-<div class="fl">Ihre Firmen E-Mail-Adresse * <span class="qm">?</span></div>
+<div class="fl">Ihre Firmen E-Mail-Adresse *</div>
 <input class="inp" id="email" type="email" style="width:348px" aria-label="Firmen E-Mail-Adresse">
-<div class="fl" style="margin-top:36px">Passwort * <span class="qm">?</span></div>
+<div class="fl" style="margin-top:36px">Passwort *</div>
 <input class="inp" type="password" style="width:348px" aria-label="Passwort">
 <div class="fl" style="margin-top:16px">Passwort Wiederholung *</div>
 <input class="inp" type="password" style="width:348px" aria-label="Passwort Wiederholung">

@@ -36,9 +36,9 @@
 <div class="hr" style="margin:44px 0 20px"></div>
 <h2>Ihre Zugangsdaten</h2>
 <div class="fl">Ihre Firmen E-Mail-Adresse * <span class="qm">?</span></div>
-<input class="inp" style="width:348px" value="hendrik.beyer@adesso.de" aria-label="Firmen E-Mail-Adresse">
+<input class="inp" id="email" type="email" style="width:348px" aria-label="Firmen E-Mail-Adresse">
 <div class="fl" style="margin-top:36px">Passwort * <span class="qm">?</span></div>
-<input class="inp" type="password" style="width:348px" value="geheimespasswort12" aria-label="Passwort">
+<input class="inp" type="password" style="width:348px" aria-label="Passwort">
 <div class="fl" style="margin-top:16px">Passwort Wiederholung *</div>
 <input class="inp" type="password" style="width:348px" aria-label="Passwort Wiederholung">
 <div class="hr" style="margin:44px 0 27px"></div><label class="cbx" ><input type="checkbox" id="nl"><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg></span><span>Ja, ich möchte keine neuen Rabattpartner und Mitarbeiterangebote verpassen und monatlich per E-Mail darüber informiert werden.</span></label>
@@ -83,7 +83,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cal.hidden
 inp.addEventListener('input',function(){var v=inp.value.replace(/[^0-9]/g,'').slice(0,8);var o=v.slice(0,2);if(v.length>2)o+='.'+v.slice(2,4);if(v.length>4)o+='.'+v.slice(4);if(inp.value!==o&&!/\.$/.test(inp.value))inp.value=o});
 })();
 function toggleAcc(b){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);var p=b.nextElementSibling;if(p&&p.classList.contains('accbody'))p.hidden=o;}
-function submitReg(e){e.preventDefault();var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
+function submitReg(e){e.preventDefault();try{sessionStorage.setItem('regMail',document.getElementById('email').value.trim())}catch(x){}var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
 </script>
 </body>
 </html>

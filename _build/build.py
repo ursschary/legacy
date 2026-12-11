@@ -239,9 +239,9 @@ def registration(v):
 <div class="hr" style="margin:44px 0 20px"></div>
 <h2>Ihre Zugangsdaten</h2>
 <div class="fl">Ihre Firmen E-Mail-Adresse * <span class="qm">?</span></div>
-<input class="inp" style="width:348px" value="{MAIL}" aria-label="Firmen E-Mail-Adresse">
+<input class="inp" id="email" type="email" style="width:348px" aria-label="Firmen E-Mail-Adresse">
 <div class="fl" style="margin-top:36px">Passwort * <span class="qm">?</span></div>
-<input class="inp" type="password" style="width:348px" value="geheimespasswort12" aria-label="Passwort">
+<input class="inp" type="password" style="width:348px" aria-label="Passwort">
 <div class="fl" style="margin-top:16px">Passwort Wiederholung *</div>
 <input class="inp" type="password" style="width:348px" aria-label="Passwort Wiederholung">
 {nl}
@@ -298,7 +298,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cal.hidden
 inp.addEventListener('input',function(){var v=inp.value.replace(/[^0-9]/g,'').slice(0,8);var o=v.slice(0,2);if(v.length>2)o+='.'+v.slice(2,4);if(v.length>4)o+='.'+v.slice(4);if(inp.value!==o&&!/\\.$/.test(inp.value))inp.value=o});
 })();
 function toggleAcc(b){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);var p=b.nextElementSibling;if(p&&p.classList.contains('accbody'))p.hidden=o;}
-function submitReg(e){e.preventDefault();var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
+function submitReg(e){e.preventDefault();try{sessionStorage.setItem('regMail',document.getElementById('email').value.trim())}catch(x){}var nl=document.getElementById('nl').checked;location.href='fertig.html?newsletter='+(nl?'ja':'nein');return false;}
 </script>'''
     body = f'''<div class="rsite">{rheader()}
 <div class="rbody"><h1 class="rtitle">Jetzt neu registrieren</h1>
@@ -312,10 +312,11 @@ def reg_done(v):
 <div class="rbody" style="min-height:560px"><h1 class="rtitle">Jetzt neu registrieren</h1>
 <div class="rcard" style="width:813px;padding:40px 20px 44px">
 <h2 style="margin-bottom:12px">Vielen Dank für Ihre Registrierung</h2>
-<p style="margin:0 0 6px;font-size:12px;line-height:18px">Wir haben Ihnen einen 10-stelligen Aktivierungscode an <b>{MAIL}</b> gesendet.</p>
+<p style="margin:0 0 6px;font-size:12px;line-height:18px">Wir haben Ihnen einen 10-stelligen Aktivierungscode an <b id="mailout">Ihre E-Mail-Adresse</b> gesendet.</p>
 <p style="margin:0;font-size:12px;line-height:18px">Bitte bestätigen Sie Ihre E-Mail-Adresse mit diesem Code, um Ihren Zugang freizuschalten.</p>
 </div></div>
 {rfooter()}</div>'''
+    body += '<script>try{var m=sessionStorage.getItem("regMail");if(m)document.getElementById("mailout").textContent=m}catch(x){}</script>'
     return page('Registrierung abgeschlossen', 'reg', body)
 
 for v in (1, 2, 3):

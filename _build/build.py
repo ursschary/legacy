@@ -201,7 +201,7 @@ def cbx(id_, text, extra=''):
     return f'<label class="cbx" {extra}><input type="checkbox" id="{id_}"><span class="box">{check()}</span><span>{text}</span></label>'
 
 def registration(v):
-    nl_text1 = 'Ja, ich möchte keine neuen adesso-Rabattpartner und Mitarbeiterangebote verpassen und monatlich per E-Mail darüber informiert werden.'
+    nl_text1 = 'Ja, ich möchte keine neuen Rabattpartner und Mitarbeiterangebote verpassen und monatlich per E-Mail darüber informiert werden.'
     if v == 1:
         nl = f'<div class="hr" style="margin:44px 0 27px"></div>{cbx("nl", nl_text1)}'
         terms = f'<div style="margin-top:12px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' onclick=\'return false\'>Nutzungsbedingungen</a>. *")}</div>'

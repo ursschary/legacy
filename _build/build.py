@@ -298,10 +298,10 @@ for v in (1, 2, 3):
 rows = ''
 for kind, label in (('registrierung', 'Registrierung'), ('startseite', 'Startseite')):
     for v, n in ((1, 'aktueller Stand'), (2, 'minimal'), (3, 'maximal')):
-        rows += f'<li><a href="{kind}-v{v}/">{label} – Version {v} ({n})</a> <code>/{kind}-v{v}/</code></li>'
+        rows += f'<li><a href="{kind}-v{v}/index.html">{label} – Version {v} ({n})</a> <code>/{kind}-v{v}/</code></li>'
 ov = f'''<div style="max-width:720px;margin:40px auto;padding:0 20px;font-size:14px;line-height:1.6">
 <h1 style="font-size:20px;color:#333">Newsletter-Permissions – Maze-Prototypen</h1>
 <p>Interne Übersicht. In Maze jeweils die Start-URL des Ordners hinterlegen.</p>
 <ul>{rows}</ul></div>'''
-write('index.html', page('Maze-Prototypen – Übersicht', '', ov, depth=0))
+write('index.html', page('Maze-Prototypen – Übersicht', '', ov, depth=0, extra_head='<meta name="claude:search" content="Übersicht klickbarer Desktop-Prototypen für einen Maze-Test der Newsletter-Einwilligung: drei Varianten der Registrierungsseite und drei Varianten der Startseite eines Mitarbeiterangebote-Portals. Jede Variante ist eine eigene Seite mit Modal, Sidebar-Widget und Banner.">'))
 print('ok')

@@ -235,13 +235,13 @@ def registration(v):
         terms = f'<div style="margin-top:12px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' data-legal=\'nb\'>Nutzungsbedingungen</a>. *")}</div>'
         priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
     elif v == 2:
-        nl = f'<div style="height:58px"></div><div class="nl2">{cbx("nl", "Ja, ich möchte den monatlichen [Plattform]-Newsletter erhalten. So bleibe ich über die neuesten Angebote, attraktive Specials und besondere Aktionen informiert und entdecke regelmäßig neue Vorteile.")}</div>'
+        nl = f'<div style="height:58px"></div><div class="nl2">{cbx("nl", "Ja, ich möchte den monatlichen Newsletter erhalten. So bleibe ich über die neuesten Angebote, attraktive Specials und besondere Aktionen informiert und entdecke regelmäßig neue Vorteile.")}</div>'
         terms = f'<div style="margin-top:14px">{cbx("tos", "Ja, ich akzeptiere die <a href=\'#\' data-legal=\'nb\'>Nutzungsbedingungen</a>. *")}</div>'
         priv = '<p style="margin:6px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise</a>.</p>'
     else:
         nl = f'''<div style="height:24px"></div><div class="nl3"><h3>Neue Angebote zuerst für Sie</h3>
 <p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>
-{cbx("nl", "Ja, ich möchte den monatlichen [Plattform]-Newsletter abonnieren.")}
+{cbx("nl", "Ja, ich möchte den monatlichen Newsletter abonnieren.")}
 <div class="env">{env(84, '#fff', 2.6)}</div></div>'''
         terms = f'<div style="margin-top:20px;font-weight:700">{cbx("tos", "<a href=\'#\' data-legal=\'nb\' style=\'font-weight:700\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
         priv = '<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise.</a></p>'

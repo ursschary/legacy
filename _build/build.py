@@ -111,7 +111,7 @@ def modal(v, step):
 <h2 id="mt">Neue Angebote zuerst für Sie</h2>
 <div class="r">
 <svg width="70" height="52" viewBox="0 0 70 52" aria-hidden="true" style="flex:none;margin:12px 0 0 12px"><path d="M2 6 L35 30 L68 6 V48 H2 Z" fill="#a6a5a5"/><path d="M2 2 H68 L35 26 Z" fill="#a6a5a5"/></svg>
-<div><p>Wir bieten Ihnen jeden Monat neue attraktive Thomas Cook Mitarbeiterangebote! Ab sofort keine Angebote mehr verpassen - Unser monatlicher E-Mail-Newsletter informiert Sie bequem und automatisch.</p>
+<div><p>Wir bieten Ihnen jeden Monat neue attraktive Mitarbeiterangebote! Ab sofort keine Angebote mehr verpassen - Unser monatlicher E-Mail-Newsletter informiert Sie bequem und automatisch.</p>
 <a class="bsp" href="#" onclick="return false">Beispiel {chev('#333',7,11)}</a></div>
 </div>
 <label class="cbx" style="margin:20px 0 18px"><input type="checkbox" id="m1cb"><span class="box">{check()}</span><span>Ja, ich möchte gerne Informationen über neue Angebote per E-Mail empfangen (1x pro Monat)</span></label>

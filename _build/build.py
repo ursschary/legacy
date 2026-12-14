@@ -215,7 +215,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-lega
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){ov.hidden=true;if(last)last.focus()}});})();
 """
 
-CB_LOGO = '<img class="logo" src="../assets/logo-corporate-benefits.png" width="267" height="58" alt="corporate benefits">'
+CB_LOGO = '<img class="logo" src="../assets/logo-corporate-benefits.png" width="284" height="58" alt="corporate benefits">'
 
 def rheader():
     return f'''<div class="rhead">

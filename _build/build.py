@@ -18,14 +18,18 @@ def xicon(color='#9a9cab'):
 def check(color='#000'):
     return f'<svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="{color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5 L4.5 8 L10.5 1.5"/></svg>'
 
-def page(title, body_cls, body, depth=1, extra_head=''):
+MAZE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maze-snippet.html')).read().strip()
+
+def page(title, body_cls, body, depth=1, extra_head='', maze=True):
     up = '../' * depth
+    snippet = MAZE if maze else ''
     return f'''<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1341">
 <meta name="robots" content="noindex,nofollow">
+{snippet}
 <title>{html.escape(title)}</title>
 {FONTS}
 <link rel="stylesheet" href="{up}shared.css">
@@ -363,5 +367,5 @@ ov = f'''<div style="max-width:720px;margin:40px auto;padding:0 20px;font-size:1
 <h1 style="font-size:20px;color:#333">Newsletter-Permissions – Maze-Prototypen</h1>
 <p>Interne Übersicht. In Maze jeweils die Start-URL des Ordners hinterlegen.</p>
 <ul>{rows}</ul></div>'''
-write('index.html', page('Maze-Prototypen – Übersicht', '', ov, depth=0, extra_head='<meta name="claude:search" content="Übersicht klickbarer Desktop-Prototypen für einen Maze-Test der Newsletter-Einwilligung: drei Varianten der Registrierungsseite und drei Varianten der Startseite eines Mitarbeiterangebote-Portals. Jede Variante ist eine eigene Seite mit Modal, Sidebar-Widget und Banner.">'))
+write('index.html', page('Maze-Prototypen – Übersicht', '', ov, depth=0, maze=False, extra_head='<meta name="claude:search" content="Übersicht klickbarer Desktop-Prototypen für einen Maze-Test der Newsletter-Einwilligung: drei Varianten der Registrierungsseite und drei Varianten der Startseite eines Mitarbeiterangebote-Portals. Jede Variante ist eine eigene Seite mit Modal, Sidebar-Widget und Banner.">'))
 print('ok')

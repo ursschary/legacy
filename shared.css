@@ -135,7 +135,7 @@ body.reg{background:#f2f2f2;color:#333;font-family:Arial,Helvetica,sans-serif}
 .cbx input:checked + .box svg{visibility:visible}
 .cbx input:focus-visible + .box{outline:2px solid #4a4e61;outline-offset:2px}
 .cbx a{text-decoration:underline;color:#333}
-.olive{display:inline-flex;align-items:center;gap:12px;height:34px;padding:0 12px 0 10px;background:#b4a846;color:#fff;border:0;border-radius:4px;font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.olive{display:inline-flex;align-items:center;gap:12px;height:34px;padding:0 12px 0 10px;background:var(--btn-primary-bg,#494e63);color:#fff;border:0;border-radius:var(--radius-btn,3px);font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .olive:hover{filter:brightness(.93)}
 .rside{width:240px;display:flex;flex-direction:column;gap:10px}
 .wcard{background:#fff}

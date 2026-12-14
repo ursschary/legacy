@@ -219,12 +219,12 @@ CB_LOGO = '<img class="logo" src="../assets/logo-corporate-benefits.png" width="
 
 def rheader():
     return f'''<div class="rhead">
-<div class="util"><a class="home" href="#" onclick="return false">Home</a><span class="lang"><span class="on">DE</span><span>EN</span></span></div>
+<div class="util"><a class="home" href="#" onclick="return false">Home</a></div>
 {CB_LOGO}
 </div>'''
 
 def rfooter():
-    return '''<div class="rfoot"><span class="lang"><span class="on">DE</span><span>EN</span></span><a href="#" onclick="return false">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="nb">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div>'''
+    return '''<div class="rfoot"><a href="#" onclick="return false">Impressum</a><a href="#" data-legal="ds">Datenschutz</a><a href="#" data-legal="nb">Nutzungsbedingungen</a><a href="#" onclick="return false">Barrierefreiheit</a><span class="copy">© 2026 corporate benefits</span></div>'''
 
 def cbx(id_, text, extra=''):
     return f'<label class="cbx" {extra}><input type="checkbox" id="{id_}"><span class="box">{check()}</span><span>{text}</span></label>'

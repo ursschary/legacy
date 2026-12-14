@@ -110,7 +110,7 @@ body.reg{background:#f2f2f2;color:#333;font-family:Arial,Helvetica,sans-serif}
 .rhead{background:#fff;height:128px;position:relative}
 .rhead .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .rhead .util{position:absolute;right:18px;top:10px;display:flex;align-items:center;gap:0;font-size:12px}
-.rhead .util .home{padding-right:8px;border-right:1px solid #333;line-height:14px;margin-right:8px;color:#333;text-decoration:none}
+.rhead .util .home{line-height:14px;color:#333;text-decoration:none;padding-top:6px}
 .lang{display:inline-flex;gap:4px}
 .lang span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:12px;background:#dbdce0;color:#4d4d4d}
 .lang span.on{background:#4a4e61;color:#fff}

@@ -339,14 +339,13 @@ function submitReg(e){e.preventDefault();try{sessionStorage.setItem('regMail',do
 def reg_done(v):
     body = f'''<div class="rsite">{rheader()}
 <div class="rbody" style="min-height:560px"><h1 class="rtitle">Jetzt neu registrieren</h1>
-<div class="rcard" style="width:813px;padding:40px 20px 44px">
-<h2 style="margin-bottom:12px">Vielen Dank für Ihre Registrierung</h2>
-<p style="margin:0 0 6px;font-size:12px;line-height:18px">Wir haben Ihnen einen 10-stelligen Aktivierungscode an <b id="mailout">Ihre E-Mail-Adresse</b> gesendet.</p>
-<p style="margin:0;font-size:12px;line-height:18px">Bitte bestätigen Sie Ihre E-Mail-Adresse mit diesem Code, um Ihren Zugang freizuschalten.</p>
+<div class="rcard done" role="status">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#494e63"/><path d="M16.5 28.5 L24.5 36.5 L40 20.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2>Registrierung abgeschlossen</h2>
+<p>Vielen Dank! Ihr Konto wurde erfolgreich erstellt.<br>Sie können sich ab sofort mit Ihrer Firmen-E-Mail-Adresse und Ihrem Passwort anmelden.</p>
 </div></div>
 {rfooter()}</div>'''
     body += LEGAL_HTML + '<script>' + LEGAL_JS + '</script>'
-    body += '<script>try{var m=sessionStorage.getItem("regMail");if(m)document.getElementById("mailout").textContent=m}catch(x){}</script>'
     return page('Registrierung abgeschlossen', 'reg', body)
 
 for v in (1, 2, 3):

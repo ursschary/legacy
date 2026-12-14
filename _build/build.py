@@ -26,10 +26,10 @@ def page(title, body_cls, body, depth=1, extra_head='', maze=True):
     return f'''<!doctype html>
 <html lang="de">
 <head>
+{snippet}
 <meta charset="utf-8">
 <meta name="viewport" content="width=1341">
 <meta name="robots" content="noindex,nofollow">
-{snippet}
 <title>{html.escape(title)}</title>
 {FONTS}
 <link rel="stylesheet" href="{up}shared.css">

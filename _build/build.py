@@ -243,8 +243,8 @@ def registration(v):
 <p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>
 {cbx("nl", "Ja, ich möchte den monatlichen Newsletter abonnieren.")}
 <div class="env">{env(84, '#fff', 2.6)}</div></div>'''
-        terms = f'<div style="margin-top:20px;font-weight:700">{cbx("tos", "<a href=\'#\' data-legal=\'nb\' style=\'font-weight:700\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
-        priv = '<p style="margin:8px 0 0;font-weight:700">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise.</a></p>'
+        terms = f'<div style="margin-top:20px">{cbx("tos", "<a href=\'#\' data-legal=\'nb\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
+        priv = '<p style="margin:8px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise.</a></p>'
 
     form = f'''<form class="rcard" onsubmit="return submitReg(event)" novalidate>
 <p class="req">Bitte füllen Sie alle mit einem * markierten Pflichtfelder aus.</p>

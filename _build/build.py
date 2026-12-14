@@ -228,6 +228,8 @@ def rfooter():
 def cbx(id_, text, extra=''):
     return f'<label class="cbx" {extra}><input type="checkbox" id="{id_}"><span class="box">{check()}</span><span>{text}</span></label>'
 
+ENV3 = '''<svg class="env" width="90" height="83" viewBox="885 85 180 165" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M897 150 V233 Q897 242 906 242 H1043 Q1052 242 1052 233 V150"/><path d="M897 150 L921 134 M1052 150 L1029 134"/><path d="M941 117 L975 93 L1009 117"/><path d="M921 178 V126 Q921 117 930 117 H1020 Q1029 117 1029 126 V178"/><path d="M945 143 H1006 M945 167 H1006"/><path d="M921 178 L950 198 M1029 178 L1000 198"/><path d="M901 237 L975 183 L1048 237"/></svg>'''
+
 def registration(v):
     nl_text1 = 'Ja, ich möchte keine neuen Rabattpartner und Mitarbeiterangebote verpassen und monatlich per E-Mail darüber informiert werden.'
     if v == 1:
@@ -242,7 +244,7 @@ def registration(v):
         nl = f'''<div style="height:24px"></div><div class="nl3"><h3>Neue Angebote zuerst für Sie</h3>
 <p>Attraktive Mitarbeiterangebote, Premium-Deals und Specials - jeden Monat aktuell in Ihrem Postfach. Kostenlos und jederzeit kündbar.</p>
 {cbx("nl", "Ja, ich möchte den monatlichen Newsletter abonnieren.")}
-<div class="env">{env(84, '#fff', 2.6)}</div></div>'''
+{ENV3}</div>'''
         terms = f'<div style="margin-top:20px">{cbx("tos", "<a href=\'#\' data-legal=\'nb\'>Ja, ich akzeptiere die Nutzungsbedingungen.</a> *")}</div>'
         priv = '<p style="margin:8px 0 0">Wir verwenden Ihre Daten ausschließlich gemäß unserer <a href="#" data-legal="ds" style="text-decoration:underline">Datenschutzhinweise.</a></p>'
 
